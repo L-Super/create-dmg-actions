@@ -19,13 +19,6 @@ updates:
       - dependency-name: typescript
         update-types:
           - version-update:semver-major
-      # Upgrade both together once the import and jsx-a11y plugins support ESLint 10.
-      - dependency-name: eslint
-        update-types:
-          - version-update:semver-major
-      - dependency-name: '@eslint/js'
-        update-types:
-          - version-update:semver-major
     groups:
       npm-development:
         dependency-type: development
