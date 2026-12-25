@@ -1,11 +1,10 @@
 import eslint from '@eslint/js'
-import tseslint from 'typescript-eslint'
-import eslintPluginGithub from 'eslint-plugin-github'
+import { defineConfig } from 'eslint/config'
+import { createNodeResolver, importX } from 'eslint-plugin-import-x'
 import eslintPluginPrettier from 'eslint-plugin-prettier/recommended'
+import tseslint from 'typescript-eslint'
 
-const githubConfigs = eslintPluginGithub.getFlatConfigs()
-
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       'dist/',
@@ -17,9 +16,8 @@ export default tseslint.config(
     ]
   },
   eslint.configs.recommended,
-  ...tseslint.configs.recommended,
-  githubConfigs.recommended,
-  githubConfigs.typescript,
+  tseslint.configs.recommended,
+  importX.flatConfigs.recommended,
   eslintPluginPrettier,
   {
     languageOptions: {
@@ -28,16 +26,30 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname
       }
     },
+    settings: {
+      'import-x/resolver-next': [
+        createNodeResolver({ extensions: ['.ts', '.js', '.json', '.node'] })
+      ]
+    },
     rules: {
-      camelcase: 'off',
-      'eslint-comments/no-use': 'off',
-      'eslint-comments/no-unused-disable': 'off',
-      'i18n-text/no-en': 'off',
-      'import/no-namespace': 'off',
-      'no-console': 'off',
-      'no-unused-vars': 'off',
-      'prettier/prettier': 'error',
-      semi: 'off',
+      eqeqeq: ['error', 'smart'],
+      'no-return-assign': 'error',
+      'no-var': 'error',
+      'prefer-const': 'error',
+      'import-x/first': 'error',
+      'import-x/no-absolute-path': 'error',
+      'import-x/no-amd': 'error',
+      'import-x/no-commonjs': 'error',
+      'import-x/no-deprecated': 'error',
+      'import-x/no-duplicates': 'error',
+      'import-x/no-dynamic-require': 'error',
+      'import-x/no-mutable-exports': 'error',
+      'import-x/no-named-as-default': 'error',
+      'import-x/no-named-as-default-member': 'error',
+      'import-x/no-webpack-loader-syntax': 'error',
+      '@typescript-eslint/array-type': ['error', { default: 'array-simple' }],
+      '@typescript-eslint/no-invalid-this': 'error',
+      '@typescript-eslint/no-shadow': 'error',
       '@typescript-eslint/array-type': 'error',
       '@typescript-eslint/await-thenable': 'error',
       '@typescript-eslint/ban-ts-comment': 'error',
